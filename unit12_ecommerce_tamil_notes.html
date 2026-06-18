@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 12 - E-Commerce | தமிழ் குறிப்புகள்</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3c6e;
+    --primary-light: #2756a3;
+    --accent: #e63946;
+    --accent2: #2a9d8f;
+    --accent3: #f4a261;
+    --bg: #f8f9fc;
+    --bg2: #ffffff;
+    --bg3: #eef2f7;
+    --text: #1a1a2e;
+    --text2: #4a4a6a;
+    --text3: #7a7a9a;
+    --border: #dde3ef;
+    --shadow: 0 2px 12px rgba(26,60,110,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #1a3c6e 0%, #2756a3 60%, #1a7fa3 100%);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(26,60,110,0.3);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-title { font-size: 13px; opacity: 0.85; margin-bottom: 2px; letter-spacing: 1px; text-transform: uppercase; }
+  .header-main { font-size: 20px; font-weight: 700; }
+  .header-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* LAYOUT */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* SIDEBAR NAV */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    background: var(--bg2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-head {
+    background: var(--primary);
+    color: white;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .nav-list { list-style: none; padding: 8px 0; }
+  .nav-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 13.5px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .nav-list li a:hover {
+    background: var(--bg3);
+    color: var(--primary);
+    border-left-color: var(--primary-light);
+  }
+  .nav-list li a.active {
+    background: #eef2fb;
+    color: var(--primary);
+    border-left-color: var(--primary);
+    font-weight: 600;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    flex-shrink: 0;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .progress-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+  .progress-bar {
+    background: var(--bg3);
+    border-radius: 10px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--primary-light));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* MAIN CONTENT */
+  .main { display: flex; flex-direction: column; gap: 24px; }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--bg2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 90px;
+  }
+  .section-header {
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: var(--bg3); }
+  .section-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-title { flex: 1; }
+  .section-title h2 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+  .section-title p { font-size: 12px; color: var(--text3); }
+  .section-toggle {
+    color: var(--text3);
+    font-size: 20px;
+    transition: transform 0.3s;
+  }
+  .section-toggle.open { transform: rotate(180deg); }
+  .section-body { padding: 0; }
+  .section-body.collapsed { display: none; }
+
+  /* TOPIC BLOCKS */
+  .topic-block {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic-block:last-child { border-bottom: none; }
+  .topic-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topic-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 18px;
+    background: var(--primary-light);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .definition-box {
+    background: #eef6fb;
+    border-left: 4px solid var(--primary-light);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .definition-box.green {
+    background: #edfaf5;
+    border-left-color: var(--accent2);
+  }
+  .definition-box.orange {
+    background: #fff7ee;
+    border-left-color: var(--accent3);
+  }
+  .definition-box.red {
+    background: #fff0f1;
+    border-left-color: var(--accent);
+  }
+
+  /* NOTES LIST */
+  .notes-list { list-style: none; padding: 0; margin: 8px 0; }
+  .notes-list li {
+    padding: 8px 0 8px 22px;
+    position: relative;
+    font-size: 14.5px;
+    color: var(--text);
+    border-bottom: 1px dashed var(--border);
+    line-height: 1.75;
+  }
+  .notes-list li:last-child { border-bottom: none; }
+  .notes-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 4px;
+    color: var(--primary-light);
+    font-size: 13px;
+    top: 9px;
+  }
+  .notes-list.numbered { counter-reset: item; }
+  .notes-list.numbered li::before {
+    content: counter(item);
+    counter-increment: item;
+    background: var(--primary);
+    color: white;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    top: 10px;
+  }
+  .notes-list li strong { color: var(--primary); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, #eef2fb, #f0fbf8);
+    border: 1px solid #c5d5ef;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .highlight-box .hl-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .info-card {
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .info-card:hover {
+    box-shadow: 0 4px 16px rgba(26,60,110,0.12);
+    transform: translateY(-2px);
+  }
+  .info-card .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    background: var(--primary-light);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .info-card .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .info-card .card-body { font-size: 13px; color: var(--text2); line-height: 1.7; }
+
+  /* TYPE CARDS - for B2B/B2C etc */
+  .type-cards { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+  .type-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .type-card:hover { box-shadow: 0 3px 14px rgba(26,60,110,0.1); }
+  .type-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .type-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 16px;
+    white-space: nowrap;
+  }
+  .type-card-body {
+    padding: 0 16px 14px;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    margin: 0 16px;
+  }
+  .type-card-body.hidden { display: none; }
+  .eg-line {
+    font-size: 12.5px;
+    color: var(--text3);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .eg-line strong { color: var(--accent2); font-style: normal; }
+
+  /* TABLE */
+  .note-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 12px 0;
+  }
+  .note-table th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .note-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .note-table tr:nth-child(even) td { background: var(--bg3); }
+  .note-table tr:hover td { background: #eef2fb; }
+
+  /* EXAM ALERT */
+  .exam-alert {
+    background: #fff8e7;
+    border: 1px solid #f4a261;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .exam-alert .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .exam-alert strong { color: #b35a00; }
+
+  /* NOTE BOX */
+  .note-box {
+    background: #f0fbf8;
+    border: 1px solid #9edfd3;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+  .note-box strong { color: var(--accent2); }
+
+  /* FLOW DIAGRAM */
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+    padding: 14px;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+  }
+  .flow-box {
+    background: var(--primary);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .flow-box.light {
+    background: var(--bg2);
+    color: var(--primary);
+    border: 1px solid var(--primary-light);
+  }
+  .flow-arrow { color: var(--text3); font-size: 18px; font-weight: 300; }
+
+  /* WEBSITE TAG */
+  .web-tag {
+    display: inline-block;
+    background: #e8f4fd;
+    color: var(--primary-light);
+    border: 1px solid #b5d4f4;
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 12px;
+    margin: 2px 3px;
+    font-family: monospace;
+  }
+
+  /* SEARCH BAR */
+  .search-wrap {
+    padding: 20px 24px 8px;
+    background: var(--bg2);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    font-size: 14px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--primary-light); background: var(--bg2); }
+  .search-note { font-size: 12px; color: var(--text3); padding: 6px 16px 0; }
+
+  /* HERO BANNER */
+  .hero-banner {
+    background: linear-gradient(135deg, #1a3c6e, #2a9d8f);
+    color: white;
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-banner::after {
+    content: '🛒';
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 64px;
+    opacity: 0.2;
+  }
+  .hero-banner h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .hero-banner p { font-size: 14px; opacity: 0.85; max-width: 600px; line-height: 1.7; }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .hero-tag {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 14px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* PAST PAPER */
+  .past-paper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .pp-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .pp-year { font-weight: 700; color: var(--primary); font-size: 15px; margin-bottom: 3px; }
+  .pp-ref { color: var(--text3); font-size: 11px; }
+
+  /* PAYMENT GATEWAY GRID */
+  .pg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .pg-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    text-align: center;
+  }
+
+  /* SUBSECTION */
+  .subsection { margin: 14px 0 4px; }
+  .subsection-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid #c5eae4;
+  }
+
+  /* COMPARE TABLE */
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .compare-col {
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .compare-col .col-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .compare-col .col-head.blue { background: var(--primary-light); }
+  .compare-col .col-head.green { background: var(--accent2); }
+  .compare-col ul { list-style: none; padding: 0; }
+  .compare-col ul li {
+    padding: 6px 0 6px 16px;
+    position: relative;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 1px dashed var(--border);
+    line-height: 1.6;
+  }
+  .compare-col ul li:last-child { border-bottom: none; }
+  .compare-col ul li::before {
+    content: '✓';
+    position: absolute; left: 0;
+    color: var(--accent2);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primary);
+    color: white;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(26,60,110,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+    border: none;
+    z-index: 200;
+  }
+  .scroll-top.visible { opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .compare-row { grid-template-columns: 1fr; }
+    .hero-banner::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">G.C.E. A/L ICT — By Thiso Sir</div>
+      <div class="header-main">இலகு வழியில் ICT — யூனிட் 12</div>
+    </div>
+    <div class="header-badge">இணையவணிகம் (E-Commerce)</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-head">📚 பாடத்திட்டம்</div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#sec-intro" class="nav-link active"><span class="nav-dot"></span>12.1 — இலக்குமுறை பொருளாதாரம்</a></li>
+      <li><a href="#sec-emarketplace" class="nav-link"><span class="nav-dot"></span>இலத்திரனியல் சந்தை இடம்</a></li>
+      <li><a href="#sec-org-types" class="nav-link"><span class="nav-dot"></span>தொழில் நிறுவன வகைகள்</a></li>
+      <li><a href="#sec-payment" class="nav-link"><span class="nav-dot"></span>பணக் கொடுப்பனவு நுழைவாயில்</a></li>
+      <li><a href="#sec-threats" class="nav-link"><span class="nav-dot"></span>வாய்ப்புகள் & அச்சுறுத்தல்கள்</a></li>
+      <li><a href="#sec-ecom-ebiz" class="nav-link"><span class="nav-dot"></span>12.2 — E-Commerce vs E-Business</a></li>
+      <li><a href="#sec-transactions" class="nav-link"><span class="nav-dot"></span>வணிக பரிமாற்ற வகைகள்</a></li>
+      <li><a href="#sec-revenue" class="nav-link"><span class="nav-dot"></span>வருமான மாதிரிகள்</a></li>
+      <li><a href="#sec-emarketing" class="nav-link"><span class="nav-dot"></span>12.3 — இலத்திரனியல் சந்தைப்படுத்தல்</a></li>
+      <li><a href="#sec-databases" class="nav-link"><span class="nav-dot"></span>தரவுத்தள சந்தைப்படுத்தல்</a></li>
+      <li><a href="#sec-pastpapers" class="nav-link"><span class="nav-dot"></span>⭐ கடந்தகால வினாக்கள்</a></li>
+    </ul>
+    <div class="progress-bar-wrap">
+      <div class="progress-label">படிப்பு முன்னேற்றம்: <span id="progressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero-banner">
+      <h1>யூனிட் 12 — இணையவணிகம் (E-Commerce)</h1>
+      <p>தரவுத் தொடர்பாடல் தொழிநுட்பவியலுக்கும் வணிக செயற்பாடுகளுக்குமிடையிலான உறவுமுறையை பகுப்பாய்வு செய்வோம்.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">இலக்குமுறை பொருளாதாரம்</span>
+        <span class="hero-tag">B2B / B2C / C2C</span>
+        <span class="hero-tag">Payment Gateway</span>
+        <span class="hero-tag">E-Marketing</span>
+        <span class="hero-tag">Digital Economy</span>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="section-card">
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 குறிப்புகளில் தேடுங்கள்... (Search notes)">
+        <p class="search-note">குறிப்புத் தலைப்புகள், வரையறைகள், எடுத்துக்காட்டுகளில் தேட முடியும்</p>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 1 =================== -->
+    <div class="section-card" id="sec-intro">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#eef2fb;">📊</div>
+        <div class="section-title">
+          <h2>தேர்ச்சி மட்டம் 12.1 — இலக்குமுறை பொருளாதாரம்</h2>
+          <p>Digital Economy & இலத்திரனியல் சந்தை இடத்தின் வகைகள்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+
+        <!-- Digital Economy -->
+        <div class="topic-block">
+          <div class="topic-title">இலக்குமுறை பொருளாதாரம் (Digital Economy)</div>
+          <div class="definition-box">
+            <strong>வரையறை:</strong> எண்ணியல் கணினி தொழிநுட்பங்கள் (digital computing technologies), கணினி மென்பொருட்கள், இணையம் மற்றும் ஏனைய தொடர்பாடல் தொழிநுட்பங்களைப் பயன்படுத்தி பொருளாதார நடவடிக்கைகள் மேற்கொள்ளப்படுதல் <strong>இலக்குமுறை பொருளாதாரம்</strong> எனப்படும்.
+          </div>
+          <div class="note-box">
+            <strong>மற்றொரு பெயர்:</strong> இலக்குமுறை பொருளாதாரம் <strong>Internet Economy</strong> அல்லது <strong>Web Economy</strong> என்றும் அழைக்கப்படும்.
+          </div>
+          <div class="definition-box orange">
+            <strong>எடுத்துக்காட்டு (Eg):</strong> Online ஊடாக ஒரு சில்லரை வியாபாரி தனது பொருட்களை வாங்குவதற்கு விற்பனை செய்தல்.
+          </div>
+        </div>
+
+        <!-- New Business Models -->
+        <div class="topic-block">
+          <div class="topic-title">இலக்குமுறை பொருளாதாரத்தில் புதிய வணிக முறைகள்</div>
+          <div class="cards-grid">
+            <div class="info-card">
+              <div class="card-num">1</div>
+              <div class="card-title">எதிர்மாற்று ஏலம்</div>
+              <div class="card-body">Reverse Auction — வாங்குபவர்கள் முன்வைக்கும் விலைக்கு விற்பனையாளர்கள் போட்டியிடுவர்</div>
+            </div>
+            <div class="info-card">
+              <div class="card-num">2</div>
+              <div class="card-title">குழுக் கொள்வனவு</div>
+              <div class="card-body">Group Purchasing — பல நிறுவனங்கள் ஒன்றிணைந்து அதிகமான கழிவுகளைப் பெறுதல்</div>
+            </div>
+            <div class="info-card">
+              <div class="card-num">3</div>
+              <div class="card-title">இலத்திரனியல் சந்தை இடம்</div>
+              <div class="card-body">e-Market Place — வாங்குபவர்கள் & விற்பவர்கள் Online ஊடாக சந்திக்கும் இடம்</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reverse Auction -->
+        <div class="topic-block" id="sec-emarketplace">
+          <div class="topic-title">1. எதிர்மாற்று ஏலம் (Reverse Auction)</div>
+          <div class="definition-box">
+            சாதாரண ஏலத்தில் பொருட்கள் சேவைகளின் விலைகளை வாங்குபவர்கள் (Buyer) முன்வைத்து மிக்கூடிய விலையை முன்வைத்தவர் வெற்றி பெற்றவராக கருதப்பட்டு பொருட்கள் சேவைகள் விற்பனை செய்யப்படும். ஆனால் எதிர்மாற்று ஏலத்தில் விற்பனையாளர்கள் (Sellers) வாங்குபவர்கள் மத்தியில் போட்டியிட்டு மிகக் குறைவான விலையில் பொருட்கள் சேவைகளின் வாங்குபவருக்கு விற்பனை செய்யப்படும்.
+          </div>
+          <div class="highlight-box">
+            <div class="hl-title">முக்கிய வித்தியாசம்</div>
+            <ul class="notes-list">
+              <li><strong>சாதாரண ஏலம்:</strong> One Seller More Buyer (ஒரு விற்பவர் — பல வாங்குபவர்கள்)</li>
+              <li><strong>எதிர்மாற்று ஏலம்:</strong> One or Single Buyer But More Seller (ஒரு வாங்குபவர் — பல விற்பவர்கள்)</li>
+            </ul>
+          </div>
+          <div class="note-box">
+            <strong>Reverse Auction வலைத்தளங்கள்:</strong><br>
+            <span class="web-tag">www.ariba.com</span>
+            <span class="web-tag">www.hedgehog.com</span>
+            <span class="web-tag">www.sorcity.com</span>
+            <span class="web-tag">http://us.dubli.com</span>
+          </div>
+        </div>
+
+        <!-- Group Purchasing -->
+        <div class="topic-block">
+          <div class="topic-title">2. குழுக் கொள்வனவு (Group Purchasing)</div>
+          <div class="definition-box green">
+            பல தனிநபர்கள் அல்லது பல சிறிய/நடுத்தர வியாபார நிறுவனங்கள் உடன்பாட்டுடன் <strong>ஒன்றிணைந்து</strong> பல்வேறுபட்ட பொருட்கள் சேவைகளை அதிகமான <strong>வியாபார கழிவுடன்</strong> கொள்வனவு செய்வதற்காக வகை செய்கின்ற ஒரு வியாபார முறை இதுவாகும்.
+          </div>
+          <div class="subsection">
+            <div class="subsection-title">நன்மைகள்</div>
+            <ul class="notes-list">
+              <li>நிறுவனங்கள் ஒன்றிணைந்து அதிகமான பொருட்கள் சேவைகளுக்கு கட்டளையிடுவதனால் அதிகமான கழிவுகளை பெற முடியும்.</li>
+              <li>சிறிய/நடுத்தர நிறுவனங்கள் தமக்கு தேவையான அதே பொருட்கள் தேவைப்படும் வேறு சிறிய/நடுத்தர நிறுவனங்களை அறிந்து கொள்ள முடியும்.</li>
+            </ul>
+          </div>
+          <div class="note-box">
+            <strong>Group Purchasing வலைத்தளங்கள்:</strong><br>
+            <span class="web-tag">http://www.etrana.com</span>
+            <span class="web-tag">http://usa-llc.com</span>
+          </div>
+        </div>
+
+        <!-- e-Market Place -->
+        <div class="topic-block">
+          <div class="topic-title">3. இலத்திரனியல் சந்தை இடம்/மையம் (e-Market Place)</div>
+          <div class="definition-box">
+            பொருட்கள் சேவைகள் வாங்குபவர்களும் விற்பவர்களும் Online ஊடாக அப்பொருட்கள் சேவைகளுக்கான விலைகளை பேசித் தீர்மானிக்கும் இடம் <strong>இலத்திரனியல் சந்தை இடம்</strong> ஆகும்.
+          </div>
+          <div class="note-box">
+            <strong>எடுத்துக்காட்டுகள்:</strong><br>
+            <span class="web-tag">www.amazon.com</span>
+            <span class="web-tag">www.ebay.com</span>
+          </div>
+        </div>
+
+        <!-- Main Components -->
+        <div class="topic-block">
+          <div class="topic-title">இலத்திரனியல் சந்தை இடத்தின் பிரதான பகுதிகள் (Main Components of E-Marketplaces)</div>
+          <div class="compare-row">
+            <div class="compare-col">
+              <div class="col-head blue">முன்முனைச் செயற்பாடுகள் (Front-end)</div>
+              <ul>
+                <li>வாங்குபவர் விற்பனையாளனுடைய வலை வாசல் அறிதல் (Web Portal)</li>
+                <li>தேடு பொறி முறைமை (Search Engine)</li>
+                <li>விற்பனையாளனுடைய இலத்திரனியல் விலைப் பட்டியல் (Electronic Catalogs)</li>
+                <li>பாதுகாப்பான கொடுப்பனவு நுழைவாயிலை தெரிவு செய்தல் (Payment Gateway) — Eg: PayPal, Commercial Bank</li>
+                <li>Shopping Cart அல்லது Credit Card ஊடாக கொடுப்பணவை மேற்கொள்ளல்</li>
+              </ul>
+            </div>
+            <div class="compare-col">
+              <div class="col-head green">பின்முனைச் செயற்பாடுகள் (Back-end)</div>
+              <ul>
+                <li>வாங்குபவர்களினால் மேற்கொள்ளப்பட்ட Online கட்டளைகளை ஏற்றுக் கொள்ளல் (online order-taking)</li>
+                <li>Online கட்டளைகளை பூரணப்படுத்தல் (fulfillment)</li>
+                <li>பதிவேடுகளை முகைமைத்துவம் செய்தல் (inventory management)</li>
+                <li>வழங்குனரிடமிருந்து பொருட்களை கொள்வனவு செய்தல் (purchasing from suppliers)</li>
+                <li>கொடுப்பணவுகளை செயன்முறைப்படுத்தல் (Payment Processing)</li>
+                <li>பொருட்களை போதியிடல் மற்றும் வினியோகித்தல் (packaging and delivery)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =================== SECTION 2 — ORG TYPES =================== -->
+    <div class="section-card" id="sec-org-types">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#edfaf5;">🏢</div>
+        <div class="section-title">
+          <h2>தொழில் நிறுவனங்களின் வகைகள் (Types of Organizations)</h2>
+          <p>Pure Brick, Brick & Click, Pure Click நிறுவனங்கள்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="type-cards">
+            <div class="type-card">
+              <div class="type-card-header" onclick="toggleTypeCard(this)">
+                <span class="type-badge" style="background:#fde8e8;color:#b03030;">🧱 Pure Brick</span>
+                <span style="font-size:14px;color:var(--text2);flex:1;">பாரம்பரிய இணையமற்ற நிறுவனங்கள்</span>
+                <span style="color:var(--text3);">▾</span>
+              </div>
+              <div class="type-card-body">
+                <p>இவ்வியாபார நிறுவனங்களானது Online/இணையத்தினூடாக பொருட்கள் சேவைகள் மீதான வியாபார நடவடிக்கைகளை மேற்கொள்வதில்லை. <strong>(Only offline)</strong> அதாவது இவை பொதுவாக நேரடிக் கொடுக்கல் வாங்கல்களை மாத்திரமே மேற்கொள்ளும்.</p>
+                <div class="eg-line"><strong>Eg:</strong> Food City</div>
+              </div>
+            </div>
+            <div class="type-card">
+              <div class="type-card-header" onclick="toggleTypeCard(this)">
+                <span class="type-badge" style="background:#e8f4fd;color:#1a5fa3;">🖱️ Brick and Click</span>
+                <span style="font-size:14px;color:var(--text2);flex:1;">இரு முறைகளும் பயன்படுத்தும் நிறுவனங்கள்</span>
+                <span style="color:var(--text3);">▾</span>
+              </div>
+              <div class="type-card-body">
+                <p>இவ்வியாபார நிறுவனங்களானது Online/இணையத்தினூடாகவும் மற்றும் நேரடியாகவும் பொருட்கள் சேவைகள் மீதான வியாபார நடவடிக்கைகளை மேற்கொளும். <strong>(Both Online & offline)</strong></p>
+                <div class="eg-line"><strong>Eg:</strong> Sampath Bank, Keels Supper Center</div>
+              </div>
+            </div>
+            <div class="type-card">
+              <div class="type-card-header" onclick="toggleTypeCard(this)">
+                <span class="type-badge" style="background:#edfaf5;color:#0e7a62;">💻 Pure Click</span>
+                <span style="font-size:14px;color:var(--text2);flex:1;">முழுக்க Online நிறுவனங்கள்</span>
+                <span style="color:var(--text3);">▾</span>
+              </div>
+              <div class="type-card-body">
+                <p>இவ்வியாபார நிறுவனங்களானது Online/இணையத்தினூடாக மாத்திரமே பொருட்கள் சேவைகள் மீதான வியாபார நடவடிக்கைகளை மேற்கொளும். <strong>(Only Online)</strong></p>
+                <div class="eg-line"><strong>Eg:</strong>
+                  <span class="web-tag">www.ebay.com</span>
+                  <span class="web-tag">www.amazon.com</span>
+                  <span class="web-tag">www.airasia.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 3 — PAYMENT =================== -->
+    <div class="section-card" id="sec-payment">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff7ee;">💳</div>
+        <div class="section-title">
+          <h2>பணக் கொடுப்பனவு நுழைவாயில் (Payment Gateway)</h2>
+          <p>இணையவணிக கொடுப்பனவு முறைகள்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="definition-box">
+            இணையத்தினூடாக அல்லது தொடரறா (Online) முறையில் வணிகருக்கும் வாடிக்கையாளருக்கிடையே மேற்கொள்ளப்பட்ட வியாபார செயற்பாடுகளுக்கான கொடுப்பணவு செலவு அட்டை (Credit card) பயன்படுத்தி மேற்கொள்ள உருவாக்கப்பட்ட ஓர் இணைய வழிச் சேவை <strong>Payment Gateway</strong> இதுவாகும்.
+          </div>
+          <div class="note-box">
+            <strong>குறிப்பு:</strong> இணைய கொடுப்பணவு (Eg: Paypal) செயற்பாட்டின் போது தரவு மறைகுறியாக்கம் (data encryption) இடம்பெறுவதன் ஊடாக <strong>பாதுகாப்பான கொடுப்பணவு</strong> உறுதிப்படுத்துகின்றது.
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">தலைசிறந்த Payment Gateway சேவைகள் (Top 10)</div>
+            <div class="pg-grid">
+              <div class="pg-item">🌐 PayPal<br><span style="font-size:11px;color:var(--text3);font-weight:400;">Most used in SL</span></div>
+              <div class="pg-item">💳 Braintree</div>
+              <div class="pg-item">💰 Skrill</div>
+              <div class="pg-item">🛒 2CheckOut</div>
+              <div class="pg-item">📦 Amazon Pay</div>
+              <div class="pg-item">⚡ Stripe</div>
+              <div class="pg-item">🔵 BlueSnap</div>
+              <div class="pg-item">🏦 Authorize.Net</div>
+              <div class="pg-item">💸 PayU</div>
+              <div class="pg-item">🟠 Orangepay</div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">நுண்கடன் பணம்செலுத்தல்கள் (Bitcoin / Micropayment)</div>
+            <div class="definition-box orange">
+              ஒப்பீட்டளவில் குறைந்தளவு பணத்தொகையுடைய உணவு மற்றும் பாணம் போன்ற பொருட்களை தினமும் கொள்வனவு செய்யும் செயற்பாட்டிற்கு பணம் செலுத்துவதற்கான ஒரு கெடுப்பணவு முறையாகும்.
+            </div>
+            <div class="note-box">
+              A micropayment is a type of payment that uses relatively small amounts of money to purchase every day items, such as food and drink.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 4 — THREATS =================== -->
+    <div class="section-card" id="sec-threats">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff0f1;">⚡</div>
+        <div class="section-title">
+          <h2>இலத்திரனியல் வர்த்தகத்தின் வாய்ப்புகளும் அச்சுறுத்தல்களும்</h2>
+          <p>Threats and Opportunities in E-Commerce</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="compare-row">
+            <div class="compare-col">
+              <div class="col-head green">வாய்ப்புகள் (Opportunities)</div>
+              <ul>
+                <li>நிறுவனத்தின் தயாரிப்புகள் சர்வதேச சந்தை வாய்ப்புகளினூடாக வர்த்தகமயமாக்கமடைதல் (Product commercialization)</li>
+                <li>மிகவும் செலவு குறைந்த சந்தைப்படுத்தல் வாய்ப்பு — வலைத்தளத்தினூடான விளம்பரங்கள் ஊடாக சர்வதேச அளவில் வாடிக்கையாளர்களை சென்றடைதல்</li>
+                <li>வாடிக்கையாளர்கள் தமது இருப்பிடத்திலிருந்தவாறு பொருட்கள் சேவைகளை கொள்வனவு செய்ய முடியும்</li>
+                <li>வாடிக்கையாளர்கள் 24/7 நேரமும் சர்வதேச பொருட்களை நுகர முடியும்</li>
+                <li>போக்குவரத்துச் செலவு நேரவிரயம் குறைவடைதல்</li>
+                <li>சர்வதேச சந்தைப் போட்டியாளர்களிடமிருந்து மிகக்குறைந்த விலையில் பொருட்களை பெற முடிதல்</li>
+              </ul>
+            </div>
+            <div class="compare-col">
+              <div class="col-head" style="background:var(--accent);">அச்சுறுத்தல்கள் (Threats)</div>
+              <ul>
+                <li>இணைய தொழிநுட்பத்தில் தங்கியிருக்க வேண்டிய நிலை</li>
+                <li>அந்தரங்கம் (Privacy) — கடனட்டை (Credit Card) மீதான கொடுப்பணவின் போது கடனட்டை மோசடி மற்றும் வாடிக்கையாளரின் அந்தரங்க தகவல்களுக்கு பாதிப்பு ஏற்படல்</li>
+                <li>பொருட்கள், சேவைகளின் தரம் மற்றும் உத்தரவாதம் குறைவு</li>
+                <li>இலகுவில் பழுதடையக்கூடிய மற்றும் காலவதியாகிய கூடிய பொருட்களை கொள்வனவு செய்வது சிரமம்</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 5 — ECOM vs EBIZ =================== -->
+    <div class="section-card" id="sec-ecom-ebiz">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#eef6fb;">🔄</div>
+        <div class="section-title">
+          <h2>தேர்ச்சி மட்டம் 12.2 — இலத்திரனியல் வர்த்தகமும் இலத்திரனியல் வணிகமும்</h2>
+          <p>E-Commerce vs E-Business வேறுபாடு</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="exam-alert">
+            <div class="alert-icon">⭐</div>
+            <div><strong>முக்கிய தேர்வுக் கேள்வி:</strong> 2017 MCQ 26, 2016 MCQ 14 — E-Commerce மற்றும் E-Business வேறுபாடு</div>
+          </div>
+
+          <div class="definition-box">
+            <strong>இலத்திரனியல் வர்த்தகம் (E-Commerce):</strong> இணையத்தினூடாக அல்லது தொடரறா (Online) முறையில் பொருட்கள் சேவைகள் கொள்வனவு விற்பனவு நடவடிக்கை இடம்பெறுதல் இதுவாகும்.
+          </div>
+          <div class="definition-box green">
+            <strong>இலத்திரனியல் வணிகம் (E-Business):</strong> இணையத்தினூடாக அல்லது தொடரறா (Online) ஊடாக மேற்கொள்ளப்படும் அணைனத்து வணிக செயற்பாடுகளும் இதுவாகும்.
+          </div>
+
+          <div class="highlight-box">
+            <div class="hl-title">📌 முக்கியக் குறிப்பு</div>
+            <p>Some people use the terms "e-business" and "e-commerce" interchangeably, but they're not synonymous. E-commerce refers to <strong>buying and selling online</strong>, while e-business <strong>encompasses all business conducted online</strong>. E-commerce can be viewed as a <strong>subset of e-business</strong>.</p>
+            <br>
+            <p style="color:var(--accent2);font-weight:600;">➤ எனவே இலத்திரனியல் வியாபாரத்தின் ஒரு பகுதி இலத்திரனியல் வர்த்தகம் ஆகும். ஆகவே ஏதாவது ஒரு இலத்திரனியல் வர்த்தக பிரயோகம் ஒரு இலத்திரனியல் வியாபார பிரயோகமாகும்.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 6 — TRANSACTIONS =================== -->
+    <div class="section-card" id="sec-transactions">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#edfaf5;">💼</div>
+        <div class="section-title">
+          <h2>இலத்திரனியல் வணிகப்பரிமாற்ற வகைகள் (Types of E-Business Transactions)</h2>
+          <p>B2B, B2C, C2C, C2B, B2E, G2C மற்றும் பிறவும்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <!-- Transaction Types Table -->
+          <table class="note-table">
+            <thead>
+              <tr><th>வகை</th><th>பெயர்</th><th>விளக்கம்</th><th>எடுத்துக்காட்டு</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>B2B</strong></td><td>Business to Business</td><td>வியாபாரத்திலிருந்து வியாபாரத்திற்கு</td><td>www.walmart.com</td></tr>
+              <tr><td><strong>B2C</strong></td><td>Business to Consumer</td><td>வியாபாரத்திலிருந்து வாடிக்கையாளருக்கு</td><td>www.amazon.com</td></tr>
+              <tr><td><strong>C2C</strong></td><td>Consumer to Consumer</td><td>வாடிக்கையாளரிடமிருந்து வாடிக்கையாளருக்கு</td><td>www.eBay.com, www.ikman.lk</td></tr>
+              <tr><td><strong>C2B</strong></td><td>Consumer to Business</td><td>வாடிக்கையாளரிடமிருந்து வியாபாரத்திற்கு</td><td>www.freelancer.com, www.fiverr.com</td></tr>
+              <tr><td><strong>B2E</strong></td><td>Business to Employee</td><td>வியாபாரத்திலிருந்து ஊழியருக்கு</td><td>Online insurance policy management</td></tr>
+              <tr><td><strong>G2C</strong></td><td>Government to Consumer</td><td>அரசாங்கத்திடமிருந்து வாடிக்கையாளருக்கு</td><td>www.srilanka.lk</td></tr>
+              <tr><td><strong>G2B</strong></td><td>Government to Business</td><td>அரசாங்கத்திடமிருந்து வியாபாரத்திற்கு</td><td>—</td></tr>
+              <tr><td><strong>G2E</strong></td><td>Government to Employee</td><td>அரசாங்கத்திடமிருந்து ஊழியருக்கு</td><td>—</td></tr>
+              <tr><td><strong>B2G</strong></td><td>Business to Government</td><td>வியாபாரத்திலிருந்து அரசாங்கத்திற்கு</td><td>—</td></tr>
+            </tbody>
+          </table>
+
+          <!-- B2B Detail -->
+          <div class="subsection">
+            <div class="subsection-title">B2B — விரிவான விளக்கம்</div>
+            <div class="definition-box">
+              இணையத்தினூடாக அல்லது தொடரறா (Online) முறையில் இரு வியாபார நிறுவனங்களுக்கிடையில் பொருட்கள் சேவைகள் கொள்வனவு விற்பனவு நடவடிக்கை இடம்பெறுதல் இதுவாகும்.
+            </div>
+            <div class="subsection-title" style="margin-top:12px;">B2B வியாபார மாதிரிகளில் தொடர்புருவை</div>
+            <ul class="notes-list numbered">
+              <li><strong>E-distributor:</strong> Online ஊடாக பொருட்களை வாடிக்கையாளர்களுக்கு நேரடியாக விற்பனை செய்தல் — Eg: http://www.grainger.com</li>
+              <li><strong>e-Procurements:</strong> Online ஊடாக வாங்குபவர்கள் பொருட்களை ஒதுக்குதல் / விற்பவர்களை கண்டறிதல்</li>
+              <li><strong>Exchanges (B2B Hubs):</strong> பல வாங்குபவர்களும் விற்பவர்களும் ஒரே தளத்தில் சந்திக்கும் இடம் — Eg: http://employease.com.au</li>
+            </ul>
+          </div>
+
+          <!-- B2C Detail -->
+          <div class="subsection">
+            <div class="subsection-title">B2C இலத்திரனியல் வணிக செயற்பாடுகளில் தொடர்புருவாக்கள்</div>
+            <ul class="notes-list numbered">
+              <li><strong>மெய்நிகர் கடைமுகப்புகள் (Virtual Store fronts / E-tailer):</strong> Online கடைகள் மூலம் நேரடியாக பொருட்களை விற்பனை செய்தல்</li>
+              <li><strong>தகவல் தரகர்கள் (Information Brokers / Transaction Broker):</strong> Online பரிமாற்றங்களை எளிதாக்குதல் — Eg: Travel services, Job placement services</li>
+              <li><strong>தொடரறா சந்தை இடம் (Online Market Place):</strong> வாங்குபவர்கள் விற்பவர்கள் நேரடியாக சந்திக்கும் வெளி மேடை</li>
+              <li><strong>உள்ளடக்க வழங்குனர் (Content Provider):</strong> Digital உள்ளடக்கத்தை Online மூலம் வழங்குதல்</li>
+              <li><strong>தொடரறா சேவை வழங்குனர் (Online Service Provider):</strong> இணையத்தில் சேவைகளை வழங்குதல்</li>
+              <li><strong>வலைவாசல் (Portal):</strong> பயனர்களை இணையத்தில் தேவையான சேவைகளுக்கு இட்டுச் செல்லும் நுழைவாயில்</li>
+              <li><strong>மெய்நிகர் சமூகம் (Virtual Community):</strong> Online சமூகக் குழுக்கள் அல்லது வலைப்பூக்கள்</li>
+            </ul>
+          </div>
+
+          <!-- G2C -->
+          <div class="subsection">
+            <div class="subsection-title">G2C — விரிவான விளக்கம்</div>
+            <div class="definition-box">
+              இணையத்தினூடாக அல்லது தொடரறா (Online) முறையில் அரசாங்கத்திடமிருந்து அரச சேவைகள் மற்றும் அரச தகவல்கள் போன்றவைகள் அந்நாட்டு மக்களுக்கு வழங்கப்படும் நடவடிக்கை இதுவாகும்.
+            </div>
+            <div class="flow-diagram">
+              <div class="flow-box">அரசாங்கம்</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box light">Website</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box" style="background:var(--accent2);">Consumer</div>
+            </div>
+            <div class="note-box"><strong>Eg:</strong> Sri Lankan Government official e-Services portal — <span class="web-tag">http://www.srilanka.lk</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 7 — REVENUE =================== -->
+    <div class="section-card" id="sec-revenue">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff7ee;">💰</div>
+        <div class="section-title">
+          <h2>e-வியாபார வருமான மாதிரியம் (Revenue model of E-Business)</h2>
+          <p>E-Commerce Enablers மற்றும் வருமான ஆதாரங்கள்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="definition-box">
+            e-வியாபாரங்களில் ஈடுபடும் நிறுவனங்கள் பின்வரும் பிரதான செயற்பாடுகளினூடாக தங்களுக்கு தேவையான வருமானங்களை பெற்றுக்கொள்கின்றது.
+          </div>
+          <div class="cards-grid">
+            <div class="info-card">
+              <div class="card-num" style="background:var(--accent);">1</div>
+              <div class="card-title">Advertising Revenue Model</div>
+              <div class="card-body">விளம்பரங்கள் மூலம் வருமானம் பெறுதல் — Eg: Google Ads</div>
+            </div>
+            <div class="info-card">
+              <div class="card-num" style="background:var(--accent2);">2</div>
+              <div class="card-title">Subscription Revenue Model</div>
+              <div class="card-body">மாதாந்த / ஆண்டு சந்தா மூலம் வருமானம் — Eg: Netflix, Spotify</div>
+            </div>
+            <div class="info-card">
+              <div class="card-num" style="background:var(--accent3);">3</div>
+              <div class="card-title">Transaction Fee Revenue Model</div>
+              <div class="card-body">ஒவ்வொரு பரிவர்த்தனைக்கும் கட்டணம் — Eg: PayPal</div>
+            </div>
+            <div class="info-card">
+              <div class="card-num">4</div>
+              <div class="card-title">Sales Revenue Model</div>
+              <div class="card-body">நேரடி விற்பனை மூலம் வருமானம் — Eg: Amazon</div>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">E-Commerce Enablers (உட்கட்டமைப்பு நிறுவனங்கள்)</div>
+            <p style="font-size:14px;color:var(--text2);margin-bottom:10px;">E-commerce சேவையை வழங்கும் நிறுவனங்களுக்கு தேவையான உட்கட்டமைப்பு வசதியினை வழங்குகின்ற நிறுவனங்கள் (Internet infrastructure companies) இவையாகும்.</p>
+            <table class="note-table">
+              <thead><tr><th>உட்கட்டமைப்பு</th><th>வகை</th><th>நிறுவனம் (Eg)</th></tr></thead>
+              <tbody>
+                <tr><td>Hardware</td><td>Web Servers</td><td>IBM, Dell, HP</td></tr>
+                <tr><td>Software</td><td>Operating System</td><td>Microsoft, Linux</td></tr>
+                <tr><td>Networking</td><td>Router</td><td>Cisco</td></tr>
+                <tr><td>Security</td><td>Encryption Software</td><td>VeriSign</td></tr>
+                <tr><td>E-commerce Software</td><td>B2B, B2C Systems</td><td>Microsoft, IBM</td></tr>
+                <tr><td>Payment Systems</td><td>Payment Gateway</td><td>Vrisign</td></tr>
+                <tr><td>Databases</td><td>Database Management</td><td>Oracle, IBM</td></tr>
+                <tr><td>Hosting Services</td><td>Web Hosting</td><td>IBM</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">Blogs or Weblogs</div>
+            <div class="definition-box green">
+              இணையத்தினூடாக பொருட்கள் சேவைகளை கொள்வனவு விற்பனவு போன்ற வியாபார செயற்பாடுகளை மேற்கொளும் பொருட்டு உருவாக்கப்பட்ட சில வலைத்தளங்கள் Blogs ஆகும்.
+            </div>
+            <div class="note-box">
+              <strong>Eg:</strong>
+              <span class="web-tag">https://www.digitalcommerce360.com</span>
+              <span class="web-tag">https://www.practicalecommerce.com</span>
+              <span class="web-tag">http://www.getelastic.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 8 — E-MARKETING =================== -->
+    <div class="section-card" id="sec-emarketing">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#edfaf5;">📱</div>
+        <div class="section-title">
+          <h2>தேர்ச்சி மட்டம் 12.3 — இலத்திரனியல் சந்தைப்படுத்தல்</h2>
+          <p>E-Marketing / Internet Marketing / Digital Marketing / Online Marketing</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="definition-box">
+            <strong>இலத்திரனியல் சந்தைப்படுத்தல் (E-marketing):</strong> இலத்திரனியல் ஊடகங்களை <strong>(இணையம்)</strong> பயன்படுத்தி ஒரு நிறுவனத்தின் பொருட்கள் சேவைகளின் உற்பத்தி விட்யங்கள் வாடிக்கையாளர்கள் அல்லது நுகர்வோர்களுக்கு விளம்பரப்படுத்தும் செயற்பாடு இலத்திரனியல் சந்தைப்படுத்தல் ஆகும்.
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">இலத்திரனியல் சந்தைப்படுத்தல் முறைகள்</div>
+            <ul class="notes-list numbered">
+              <li><strong>சமூக வலைத்தளம் (Social Media):</strong> Facebook, Twitter போன்றவை மூலம் விளம்பரம் செய்தல்</li>
+              <li><strong>Email பிரச்சாரம்:</strong> Direct mail — நேரடியாக வாடிக்கையாளர்களுக்கு email அனுப்புதல்</li>
+              <li><strong>SMS பிரச்சாரம்:</strong> செல்லிட தொலைபேசி மூலம் குறுஞ்செய்திகள் அனுப்புதல்</li>
+              <li><strong>வேறு பிரபல்யமான Website வலைத்தளத்தில் பிரச்சாரம் செய்தல்</strong></li>
+              <li><strong>Youtube ல் Video பிரச்சாரம் செய்தல்</strong></li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">இலத்திரனியல் சந்தைப்படுத்தல் அனுகூலங்கள் (Advantages of E-Marketing)</div>
+            <ul class="notes-list numbered">
+              <li>பாரம்பரிய சந்தைப்படுத்தலை விட மேற்கொள்ளப்படும் முதலீட்டிற்கு சிறந்த இலாபம் கிடைக்கும்.</li>
+              <li>இணையத்தினூடாக சந்தைப்படுத்தல் மேற்கொள்ளப்படுவதனால் சந்தைப்படுத்தல் செலவு குறைவு.</li>
+              <li>பிரச்சாரத்திற்கு மிக விரைவில் பிரதிபலிப்பு கிடைக்கும்.</li>
+              <li>சந்தைப்படுத்தல் நடவடிக்கைகளை இலகுவாக கண்காணிக்க முடிவதுடன் திறமையாக செயலாற்ற உதவுகின்றது.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 9 — DATABASES =================== -->
+    <div class="section-card" id="sec-databases">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#eef2fb;">🗃️</div>
+        <div class="section-title">
+          <h2>தரவுத்தள சந்தைப்படுத்தல் (Database Marketing)</h2>
+          <p>Mobile Marketing & AI Tools — வாடிக்கையாளர் நடத்தைகளை எதிர்வுகூறல்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="definition-box">
+            <strong>தரவுத்தள சந்தைப்படுத்தல் (Databases in Marketing):</strong> நிறுவன தரவுத்தளங்களில் (Database) சேமித்து வைக்கப்பட்டுள்ள வாடிக்கையாளரின் Name, Address, email மற்றும் contact அல்லது முன்னைய கொள்வனவு அறிக்கை (Purchase history) போன்ற தகவல்களை பெற்று அவர்களின் விருப்பு மற்றும் வெறுப்புகளுக்கமைய நேரடியாக அவர்களுக்கு நிறுவனத் தகவல்களை சந்தைப்படுத்தல் தொடர்புகளை மேற்கொள்வதே <strong>தரவுத்தள சந்தைப்படுத்தல்</strong> ஆகும்.
+          </div>
+          <div class="definition-box orange">
+            <strong>Eg:</strong> HSBC வங்கி தனது தரவுத்தளத்தில் உள்ள வாடிக்கையாளரின் email முகவரிக்கு வங்கியின் புதிய நிதிச்சேவை தொடர்பான mail அனுப்புதல்.
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">தரவுத்தள சந்தைப்படுத்தல் அனுகூலங்கள்</div>
+            <ul class="notes-list numbered">
+              <li>இது சந்தைப்படுத்தல் செலவுகளை குறைப்பதோடு இலாபத் தன்மையினை அதிகரிக்கின்றது.</li>
+              <li>நிறுவனத்தின் புதிய உற்பத்தி தகவல்களை நேரடியாக தமது வாடிக்கையாளர்களுக்கு பிரச்சாரம் செய்ய முடிவதனால் விற்பனையை அதிகரிக்கலாம்.</li>
+              <li>நிறுவனத்தின் உண்மையான வாடிக்கையாளர்களுக்கு நிறுவனத் தகவல்களை வழங்கக்கூடிய சந்தைப்படுத்தல் தொடர்புகளை அதிகரிக்கின்றது.</li>
+              <li>நிறுவனத்தின் உற்பத்தியும் அதிகரிப்புக்கும் உதவுகின்றது.</li>
+            </ul>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">செல்லிடச் சந்தைப்படுத்தல் (Mobile Marketing)</div>
+            <div class="definition-box green">
+              சந்தைப்படுத்துனர் மற்றும் வாடிக்கையாளர்களுக்கிடையில் வயர் தொடர்பின்றிய இணைய தொழிநுட்பங்களைப் பயன்படுத்தி smartphones, tablets, and/or other mobile devices போன்ற கருவிகளினூடாக பொருட்கள் மற்றும் சேவைகள் தொடர்பான பிரச்சாரம் இடம் பெறுதல் <strong>செல்லிடச் சந்தைப்படுத்தல்</strong> ஆகும்.
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-title">செயற்கை நுண்ணறிவு கருவிகளும் (AI Tools) தொழிலநுட்பங்களையும் கொண்டு வாடிக்கையாளரின் நடத்தைகளைஎதிர்வுகூறல்</div>
+            <div class="definition-box">
+              AI tools (Artificial Intelligence) — செயற்கை நுண்ணறிவு தொழிநுட்பங்களைப் பயன்படுத்தி வாடிக்கையாளர்களின் Online வாங்கும் பழக்க வழக்கங்கள், விருப்பத்தேர்வுகள் மற்றும் நடத்தை மாதிரிகளை பகுப்பாய்வு செய்து, எதிர்கால வாங்கும் நடவடிக்கைகளை முன்கூட்டியே கணிக்கவும் தனிப்பயன் பரிந்துரைகளை (Personalized Recommendations) வழங்கவும் பயன்படுத்தப்படுகிறது.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 10 — PAST PAPERS =================== -->
+    <div class="section-card" id="sec-pastpapers">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff7ee;">📝</div>
+        <div class="section-title">
+          <h2>⭐ கடந்தகால வினாக்கள் (Past Papers 2011–2019)</h2>
+          <p>இந்த பாடத்திலிருந்து வினவப்பட்ட தேர்வு வினாக்கள்</p>
+        </div>
+        <span class="section-toggle open">▾</span>
+      </div>
+      <div class="section-body">
+        <div class="topic-block">
+          <div class="past-paper-grid">
+            <div class="pp-card">
+              <div class="pp-year">2019</div>
+              <div class="pp-ref">MCQ[5], Part-A 02(a), Part-B Q03(a)</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2018</div>
+              <div class="pp-ref">Part-A 02(a), Part-B Q03(a)</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2017</div>
+              <div class="pp-ref">MCQ[26], Part-A 03(1)(I),(II), Part-B Q03 a-c</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2016</div>
+              <div class="pp-ref">MCQ[14], Part-A 02(a)(b)(c), Part-B Q03 a-c</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2015</div>
+              <div class="pp-ref">MCQ[14], Part-A 02(b)(I),(II)</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2014</div>
+              <div class="pp-ref">MCQ[24], Part-A 02(a),(b), Part-B Q03(c)</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2013</div>
+              <div class="pp-ref">MCQ[22], Part-A 03(b)</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2012</div>
+              <div class="pp-ref">MCQ[30*]</div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-year">2011</div>
+              <div class="pp-ref">MCQ[31,32], Part-B Q06</div>
+            </div>
+          </div>
+
+          <div class="exam-alert" style="margin-top:16px;">
+            <div class="alert-icon">🎯</div>
+            <div>
+              <strong>மிக முக்கியமான தலைப்புகள் (High Priority Topics):</strong>
+              <ul style="margin-top:8px;padding-left:16px;font-size:13px;color:var(--text2);">
+                <li>E-Commerce vs E-Business வேறுபாடு</li>
+                <li>B2B / B2C / C2C / G2C வகைகள் மற்றும் எடுத்துக்காட்டுகள்</li>
+                <li>Reverse Auction vs Normal Auction வித்தியாசம்</li>
+                <li>Payment Gateway என்றால் என்ன?</li>
+                <li>E-Marketing அனுகூலங்கள்</li>
+                <li>Pure Brick / Brick & Click / Pure Click நிறுவன வகைகள்</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.section-toggle');
+  if (body.classList.contains('collapsed')) {
+    body.classList.remove('collapsed');
+    toggle.classList.add('open');
+  } else {
+    body.classList.add('collapsed');
+    toggle.classList.remove('open');
+  }
+}
+
+function toggleTypeCard(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('span:last-child');
+  if (body.classList.contains('hidden')) {
+    body.classList.remove('hidden');
+    arrow.textContent = '▴';
+  } else {
+    body.classList.add('hidden');
+    arrow.textContent = '▾';
+  }
+}
+
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollBtn.classList.toggle('visible', window.scrollY > 300);
+  updateProgress();
+  updateActiveNav();
+});
+
+function updateProgress() {
+  const scroll = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.min(100, Math.round((scroll / docH) * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function updateActiveNav() {
+  const sections = document.querySelectorAll('[id^="sec-"]');
+  const links = document.querySelectorAll('.nav-link');
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.topic-block').forEach(b => b.style.display = '');
+    document.querySelectorAll('.section-body').forEach(b => b.classList.remove('collapsed'));
+    return;
+  }
+  document.querySelectorAll('.topic-block').forEach(block => {
+    const text = block.textContent.toLowerCase();
+    const match = text.includes(q);
+    block.style.display = match ? '' : 'none';
+    if (match) {
+      const sec = block.closest('.section-body');
+      if (sec) sec.classList.remove('collapsed');
+    }
+  });
+});
+</script>
+</body>
+</html>
